@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Soleone/showcase/main/schema/showcase.schema.json",
+  "title": "workwork",
+  "pitch": "Find maintenance work in your repos and see what needs your judgment before handing anything to a coding agent.",
+  "description": "Task blueprints gather candidates and rank them by review cost. Past decisions keep rejected work off the queue and bring other work back when its files change.",
+  "kind": "cli",
+  "stage": "product",
+  "year": 2026,
+  "repo": "https://github.com/Soleone/workwork",
+  "media": {
+    "motion": "docs/media/demo.webp",
+    "capture": "bash demo/capture.sh"
+  },
+  "demo": {
+    "strategy": "replay",
+    "local": "pnpm demo",
+    "externals": [
+      {
+        "name": "Repository and decision history",
+        "type": "data",
+        "seam": "demo/fixture-report.ts passes a temporary Daybook repo to Workwork's list and history functions",
+        "standIn": "simulated",
+        "note": "Real Workwork results come from a fictional Daybook repo and a synthetic decision."
+      },
+      {
+        "name": "GitHub outcomes",
+        "type": "service",
+        "seam": "The fixture has no remote and the browser only reads built assets",
+        "standIn": "omitted",
+        "note": "No shell, agents, GitHub access or credentials are available in the browser demo."
+      }
+    ]
+  }
+}

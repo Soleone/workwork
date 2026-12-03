@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>workwork · Daybook fixture</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <script id="fixture-report" type="application/json">
+      <!-- fixture-report -->
+    </script>
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>workwork</h1>
+      <p>
+        Read-only. Real Workwork results from a fictional repo and a sample decision. No agents or
+        GitHub calls.
+      </p>
+    </header>
+    <main>
+      <div class="workspace-bar">
+        <div>
+          <p class="label">Fixture repository</p>
+          <h2>Daybook</h2>
+        </div>
+        <button id="report-toggle" aria-pressed="false" aria-controls="run-report">
+          Run report
+        </button>
+      </div>
+      <div class="workspace">
+        <aside aria-labelledby="queue-heading">
+          <h3 id="queue-heading">Attention queue <span id="count"></span></h3>
+          <p class="muted">Lowest review cost first</p>
+          <ol id="queue"></ol>
+        </aside>
+        <section class="detail" id="plan" aria-live="polite" aria-labelledby="plan-title">
+          <p class="label" id="attention"></p>
+          <h3 id="plan-title"></h3>
+          <p><code id="candidate-id"></code></p>
+          <h4>What counts as done</h4>
+          <p id="done"></p>
+        </section>
+        <section class="detail" id="run-report" aria-labelledby="report-heading" hidden>
+          <p class="label">Synthetic decision history</p>
+          <h3 id="report-heading">Run report</h3>
+          <p id="decision"></p>
+          <h4>Active queue · JSON</h4>
+          <pre id="report-json" tabindex="0" aria-label="Active queue JSON"></pre>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <label
+        >Theme
+        <select id="theme">
+          <option value="gilt">Gilt</option>
+          <option value="latte">Catppuccin Latte</option>
+        </select>
+      </label>
+      <nav aria-label="Real Workwork links">
+        <a href="https://github.com/Soleone/workwork" rel="noreferrer">Source</a>
+        <a class="get-cli" href="https://www.npmjs.com/package/@soleone/workwork" rel="noreferrer"
+          >Get the CLI ↗</a
+        >
+      </nav>
+    </footer>
+  </body>
+</html>

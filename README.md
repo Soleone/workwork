@@ -1,6 +1,12 @@
 # workwork
 
-Finds meaningful work in a repo, or across your repos, for whichever coding agent has tokens to spare, and sorts it by the one real bottleneck: how much human attention each piece needs.
+Find maintenance work in your repos and see what needs your judgment before handing anything to a coding agent.
+
+![Workwork’s browser demo: inspect a candidate, then see which work a past decision kept off the queue.](docs/media/demo.webp)
+
+Try the local browser demo with `pnpm demo` from this checkout (Node 22.18+, pnpm and git). Open <http://127.0.0.1:4315> to inspect a real Workwork queue and report built from a fictional Daybook repository and a synthetic decision. The page runs no shell or agents and makes no GitHub calls.
+
+## Quick start
 
 ```sh
 npm install -g @soleone/workwork
@@ -89,3 +95,5 @@ pnpm release               # checks, changelog, tag, npm publish
 ```
 
 `prompts/lean.md` is a copy of the lean skill's body; refresh it when the skill changes.
+
+`pnpm demo:build` writes the static browser demo to `demo/dist/site/`. With the local preview running on port 4315, regenerate the README loop with `showcase capture .` (requires `agent-browser` with Chromium and FFmpeg with WebP support).

@@ -34,6 +34,8 @@
     "build": "vp pack",
     "test": "vp test run",
     "check": "vp check",
+    "demo": "node demo/demo.ts --serve",
+    "demo:build": "node demo/demo.ts",
     "release": "release-it",
     "prepublishOnly": "vp run build"
   },
