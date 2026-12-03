@@ -2,6 +2,8 @@
 
 Find maintenance work in your repos and see what needs your judgment before handing anything to a coding agent.
 
+[Try it in your browser](https://workwork.soleone.xyz)
+
 ![Workwork’s browser demo: inspect a candidate, then see which work a past decision kept off the queue.](docs/media/demo.webp)
 
 Try the local browser demo with `pnpm demo` from this checkout (Node 22.18+, pnpm and git). Open <http://127.0.0.1:4315> to inspect a real Workwork queue and report built from a fictional Daybook repository and a synthetic decision. The page runs no shell or agents and makes no GitHub calls.

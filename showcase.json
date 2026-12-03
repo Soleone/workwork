@@ -7,6 +7,7 @@
   "stage": "product",
   "year": 2026,
   "repo": "https://github.com/Soleone/workwork",
+  "live": "https://workwork.soleone.xyz",
   "media": {
     "motion": "docs/media/demo.webp",
     "capture": "bash demo/capture.sh"
