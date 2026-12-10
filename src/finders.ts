@@ -15,6 +15,8 @@ export const finders: Record<string, Finder> = {
   "spec-uncited": specUncited,
   todo,
   scan: async () => [{ key: ".", title: "the whole repo" }],
+  // Work that needs no repo: never a candidate, run by name with `workwork prompt <name>`.
+  none: async () => [],
   batch,
   size,
 };

@@ -25,6 +25,7 @@ workwork blueprints [--json]     # every blueprint with its attention and what i
 workwork blueprints save         # save one of yours, as JSON on stdin
 workwork blueprints delete <name>
 workwork prompt <id>             # a self-contained prompt for one candidate, for any agent
+workwork prompt <name>           # the same for a blueprint with finder none, outside any repo
 workwork decide <id> reject "the theme kit already does this"
 workwork history [--rejected] [--blueprint <name>]
 ```
@@ -72,6 +73,7 @@ Finders:
 - `scan` (the default): one candidate per repo; the agent searches with the blueprint's prompt and gives each finding its own id.
 - `batch`: every tracked code file, in batches of up to 2000 lines so one agent reads related code together and can change across it (`batch tests` for test files). Each batch starts with the largest file left, which is also its id, and grows by the files that batch imports or is imported by (relative JS and TS imports, across folders), then by files in its folders. A decision on a batch holds until any of its files changes. Files marked `linguist-vendored` or `linguist-generated` in `.gitattributes` are skipped.
 - `size <lines>`: code files longer than that, to split. A registry or data table that is long by nature gets a `keep`.
+- `none`: work that needs no repo, like generating assets with a local tool. It is never a candidate; `workwork prompt <name>` prints its prompt anywhere, without branch, PR or check rules.
 - `outdated <patch|minor|major>`, `knip`, `kit-drift`, `kit-status`, `spec-uncited`, `todo`: mechanical sources.
 
 ## Decisions

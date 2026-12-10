@@ -23,6 +23,7 @@ const USAGE = `workwork: find agent work, sorted by how much human attention it 
   workwork blueprints save                  save one of yours, as JSON on stdin
   workwork blueprints delete <name>         delete one of yours
   workwork prompt <id>                      a self-contained prompt for one candidate
+  workwork prompt <name>                    the same for a blueprint with finder none, anywhere
   workwork decide <id> <verdict> ["reason"] accept, reject or defer, in the user's words;
                                             keep when an agent looked and nothing should change
   workwork history [--rejected] [--blueprint <name>]
@@ -51,7 +52,7 @@ async function main(): Promise<void> {
   if (command === undefined) return list(values.all ?? false, options);
   if (command === "blueprints") return blueprints(args, values.json ?? false);
   if (command === "prompt")
-    return console.log(await prompt(repoRoot("."), required(args[0], "an id")));
+    return console.log(await prompt(required(args[0], "an id"), () => repoRoot(".")));
   if (command === "decide") return decide(args);
   if (command === "history") return history(values.rejected ?? false, values.blueprint);
   throw new Error(`unknown command ${command}\n\n${USAGE}`);

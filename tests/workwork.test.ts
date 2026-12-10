@@ -163,8 +163,8 @@ describe("blueprints", () => {
     try {
       const clarify = loadBlueprints().find(({ name }) => name === "clarify");
       expect(clarify).toMatchObject({ attention: "none", finder: "batch", custom: true });
-      await expect(prompt(repo, "bug-sweep/.")).resolves.toContain("# workwork: bug-sweep/.");
-      await expect(prompt(repo, "clarify/src/a.ts")).resolves.toContain("Clarify the code.");
+      await expect(prompt("bug-sweep/.", () => repo)).resolves.toContain("# workwork: bug-sweep/.");
+      await expect(prompt("clarify/src/a.ts", () => repo)).resolves.toContain("Clarify the code.");
     } finally {
       rmSync(file);
     }
@@ -189,6 +189,31 @@ describe("blueprints", () => {
     expect(() => saveBlueprint({ ...saved, attention: "auto" as never })).toThrow("attention");
     deleteBlueprint("naming");
     expect(loadBlueprints().some(({ name }) => name === "naming")).toBe(false);
+  });
+
+  test("a blueprint with finder none finds nothing in a repo and prompts by name without one", async () => {
+    const repo = repoWith({ "src/a.ts": "export const a = 1;\n" });
+    saveBlueprint({
+      name: "render",
+      attention: "decide",
+      description: "Renders props.",
+      finder: "none",
+      done: "every prop has a render",
+      onRequest: true,
+      prompt: "Render the props.",
+    });
+    try {
+      const { candidates } = await listed(repo, "repo", { blueprint: "render" });
+      expect(candidates).toEqual([]);
+      const text = await prompt("render", () => {
+        throw new Error("no repo needed");
+      });
+      expect(text).toContain("Render the props.");
+      expect(text).toContain("commit nothing and open no PR");
+      expect(text).not.toContain("## Standard");
+    } finally {
+      deleteBlueprint("render");
+    }
   });
 });
 

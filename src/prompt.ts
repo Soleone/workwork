@@ -1,19 +1,24 @@
 import { readFileSync } from "node:fs";
 import { effectiveAttention, findCandidates, hasFinder, kindOf } from "./candidates.ts";
-import { loadBlueprints } from "./blueprints.ts";
+import { loadBlueprints, type Blueprint } from "./blueprints.ts";
 import { repoChecks } from "./repo.ts";
 import { onPath } from "./run.ts";
 import { latestDecisions, readDecisions } from "./store.ts";
 
 const LEAN = readFileSync(new URL("../prompts/lean.md", import.meta.url), "utf8").trim();
 
-/** A self-contained prompt for one candidate, for whichever agent has tokens to spare. */
-export async function prompt(repo: string, id: string): Promise<string> {
+/**
+ * A self-contained prompt for one candidate, for whichever agent has tokens to spare. A blueprint
+ * with finder none takes its bare name and no repo.
+ */
+export async function prompt(id: string, repoOf: () => string): Promise<string> {
   const blueprintName = id.split("/")[0];
   const blueprint = loadBlueprints().find((each) => each.name === blueprintName);
   if (!blueprint) throw new Error(`no blueprint named ${blueprintName}`);
   if (!hasFinder(blueprint))
     throw new Error(`${blueprint.name} has no finder built yet (${blueprint.finder})`);
+  if (blueprint.finder === "none") return standalone(blueprint);
+  const repo = repoOf();
   const [{ candidates, error }] = await findCandidates(repo, [blueprint]);
   if (error) throw new Error(`${blueprint.name} finder failed: ${error}`);
   const candidate = candidates.find((each) => each.id === id);
@@ -79,5 +84,28 @@ ${
 ## Standard
 
 ${LEAN}
+`;
+}
+
+/** Work outside any repo: no candidate, decisions, branches, PRs or checks to speak of. */
+function standalone(blueprint: Blueprint): string {
+  return `# workwork: ${blueprint.name}
+
+Blueprint: ${blueprint.name}
+Attention: ${blueprint.attention}.
+
+## Task
+
+${blueprint.prompt}
+
+Start with the shortest credible pass; stop when more work is unlikely to change the result. Everything here is a default; when you deviate, say why in one sentence in your report.
+
+## Done when
+
+- ${blueprint.done[0].toUpperCase()}${blueprint.done.slice(1)}.
+
+## Deliver
+
+This work belongs to no repo: commit nothing and open no PR. Report what you made and where it is.
 `;
 }
