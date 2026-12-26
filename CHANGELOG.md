@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1](https://github.com/Soleone/workwork/compare/v0.3.0...v0.3.1) (2026-12-10)
+
+### Features
+
+* finder none for blueprints that need no repo ([5096b6b](https://github.com/Soleone/workwork/commit/5096b6bc7016a4fc0bb2560b8baf0dbc43d0699b))
+
 ## [0.3.0](https://github.com/Soleone/workwork/compare/v0.2.0...v0.3.0) (2026-11-22)
 
 ### ⚠ BREAKING CHANGES
